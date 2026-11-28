@@ -283,38 +283,38 @@ button.concert-btn{border:none;cursor:pointer}
 <!-- TABS BAR -->
 <div class="tabs-bar">
   <button class="tab-btn active" data-tab="active">Événements Actifs<span class="tab-count">1</span></button>
-  <button class="tab-btn" data-tab="past">Événements Passés<span class="tab-count">8</span></button>
+  <button class="tab-btn" data-tab="past">Événements Passés<span class="tab-count">9</span></button>
 </div>
 
 <!-- TAB: ACTIVE EVENTS -->
 <div class="tab-panel active" id="tab-active">
 
-  <!-- ═══════════════ LA FOUINE SHOWCASE ═══════════════ -->
-  <section class="concert-hero fade-up" id="la-fouine">
-    <div class="series-badge">NP PROD × The Palace Ottawa</div>
-    <h2>La Fouine <em>Showcase</em></h2>
-    <p class="series-sub">Une légende du rap français en showcase exclusif à Ottawa. Une seule date, 500 places.</p>
+  <!-- ═══════════════ LA RVFLEUZE SHOWCASE ═══════════════ -->
+  <section class="concert-hero fade-up" id="la-rvfleuze">
+    <div class="series-badge">NP PROD présente</div>
+    <h2>La Rvfleuze <em>Showcase</em></h2>
+    <p class="series-sub">L'artiste derrière « Fille à Papa », n°1 en France, en showcase exclusif à Ottawa. Une seule date.</p>
   </section>
 
   <div class="concert-wrap">
     <div class="concert-card fade-up">
-      <div class="concert-flyer" onclick="openFlyer('https://res.cloudinary.com/dzd4bw9fk/image/upload/v1791815474/La_Fouine_Ottawa_Final.png')">
-        <img src="https://res.cloudinary.com/dzd4bw9fk/image/upload/q_auto,f_auto,w_900/v1791815474/La_Fouine_Ottawa_Final.png" alt="La Fouine Showcase · samedi 21 novembre 2026 · The Palace Ottawa">
+      <div class="concert-flyer" onclick="openFlyer('/images/la-rvfleuze.jpg')">
+        <img src="/images/la-rvfleuze.jpg" alt="La Rvfleuze Showcase · samedi 30 janvier 2027 · The Palace Ottawa">
         <div class="se-flyer-badge">Showcase</div>
         <div class="se-flyer-zoom">⤢</div>
       </div>
       <div class="concert-body">
-        <div class="event-ed">Showcase exclusif · Ottawa 2026</div>
-        <h3 class="event-name">La Fouine</h3>
+        <div class="event-ed">Showcase exclusif · Ottawa 2027</div>
+        <h3 class="event-name">La Rvfleuze</h3>
         <div class="event-subtitle">Showcase</div>
-        <p class="event-desc">Plus de 20 ans de carrière, des albums certifiés platine et des classiques comme <i>Du ferme</i>, <i>Qui peut me stopper</i> et <i>Tombé pour elle</i>. Avec DJ Raspoutine, DJ Durand et MC Innoce. Billets Régulier, VIP, Meet &amp; Greet et booths VIP.</p>
+        <p class="event-desc">Révélé par ses freestyles <i>Serrure</i>, le rappeur du 19e arrondissement de Paris est aujourd'hui n°1 en France avec « Fille à Papa » (feat. Vacra). Billets Régulier, VIP et Meet &amp; Greet en ligne; tables et salons sur réservation au 613 879 9534.</p>
         <div class="event-tags">
-          <div class="event-tag">📅 Samedi 21 Novembre 2026</div>
+          <div class="event-tag">📅 Samedi 30 Janvier 2027</div>
           <div class="event-tag">🕙 22h – 2h</div>
           <div class="event-tag">📍 The Palace — 400A Dalhousie St, Ottawa</div>
           <div class="event-tag">🔞 19+</div>
         </div>
-        <a class="concert-btn" href="https://buytickets.at/npprod/2469882" target="_blank" rel="noopener">Billets →</a>
+        <a class="concert-btn" href="/larvfleuze">Billets →</a>
       </div>
     </div>
   </div>
@@ -436,6 +436,69 @@ button.concert-btn{border:none;cursor:pointer}
     });
   }
   </script>
+
+  <!-- EVENT CARD : LA FOUINE SHOWCASE -->
+  <div class="past-content" style="padding-bottom:0" id="la-fouine">
+    <div class="event-card fade-up">
+      <div class="event-card-flyer">
+        <img src="https://res.cloudinary.com/dzd4bw9fk/image/upload/q_auto,f_auto,w_900/v1791815474/La_Fouine_Ottawa_Final.png" alt="La Fouine Showcase · The Palace Ottawa">
+        <div class="event-badge">Terminé</div>
+      </div>
+      <div class="event-card-body">
+        <div class="event-ed">Showcase exclusif · Ottawa 2026</div>
+        <h3 class="event-name">La Fouine</h3>
+        <div class="event-subtitle">Showcase · 21 Novembre 2026</div>
+        <p class="event-desc">Une légende du rap français au Palace Ottawa : plus de 20 ans de carrière et des classiques comme <i>Du ferme</i>, <i>Qui peut me stopper</i> et <i>Tombé pour elle</i>, repris par toute la salle. Avec DJ Raspoutine, DJ Durand et MC Innoce.</p>
+        <div class="event-tags">
+          <div class="event-tag">📍 The Palace, Ottawa</div>
+          <div class="event-tag">🎤 Showcase</div>
+          <div class="event-tag">🎵 Rap français</div>
+        </div>
+        <div class="event-partners">
+          <strong>Organisé par</strong> — NP PROD
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIDEO RECAP LA FOUINE
+       ► Colle l'URL Cloudinary de la vidéo dans src="" ci-dessous.
+       ► Tant que src est vide, la section reste cachée automatiquement. -->
+  <section class="video-recap" id="recap-section-lafouine">
+    <div class="eyebrow">Recap Vidéo</div>
+    <h2 class="video-recap-title">La Fouine <em>en vidéo</em></h2>
+    <p class="video-recap-sub">Le showcase au Palace : la scène, la foule, les classiques.</p>
+    <div class="video-wrap">
+      <video id="recap-video-lafouine" playsinline preload="metadata" controls>
+        <source src="" type="video/mp4">
+      </video>
+      <div class="vid-overlay" id="vid-overlay-lafouine">
+        <div class="play-circle pulse">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="var(--navy)"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHOTOS LA FOUINE
+       ► Colle les URLs Cloudinary des photos dans la liste ci-dessous.
+       ► Tant que la liste est vide, la section reste cachée automatiquement. -->
+  <section class="gallery-section" id="gal-section-lafouine">
+    <div class="gallery-head">
+      <div class="eyebrow" style="color:var(--gold)">La Fouine · Showcase</div>
+      <h2>Les <em>Photos</em></h2>
+      <p>Les meilleurs moments du showcase du 21 novembre 2026.</p>
+    </div>
+    <div class="carousel">
+      <button class="carousel-btn carousel-prev" id="gal-prev-lafouine" aria-label="Précédent">‹</button>
+      <div class="carousel-track" id="gal-track-lafouine"></div>
+      <button class="carousel-btn carousel-next" id="gal-next-lafouine" aria-label="Suivant">›</button>
+    </div>
+    <div class="carousel-counter"><strong id="gal-cur-lafouine">1</strong> / <span id="gal-total-lafouine">0</span></div>
+    <script>
+    npGallery('lafouine', []);
+    </script>
+  </section>
 
   <!-- EVENT CARD : YA LEVIS -->
   <div class="past-content" style="padding-bottom:0" id="ya-levis-concert">
@@ -913,8 +976,8 @@ burger.addEventListener('click',()=>{mm.classList.toggle('active');document.body
 document.querySelectorAll('.mobile-menu-links a').forEach(a=>a.addEventListener('click',()=>{mm.classList.remove('active');document.body.style.overflow=''}));
 
 // Video overlay
-['yalevis-concert','yalevis-after'].forEach(k=>{const v=document.getElementById('recap-video-'+k);if(v&&!v.querySelector('source').getAttribute('src'))document.getElementById('recap-section-'+k).hidden=true;});
-[['recap-video-yalevis-concert','vid-overlay-yalevis-concert'],['recap-video-yalevis-after','vid-overlay-yalevis-after'],['recap-video','vid-overlay'],['recap-video-bubble','vid-overlay-bubble'],['recap-video-glow','vid-overlay-glow'],['recap-video-hawaii','vid-overlay-hawaii'],['recap-video-runhappy','vid-overlay-runhappy'],['recap-video-npshouse','vid-overlay-npshouse']].forEach(([vid,ov])=>{
+['lafouine','yalevis-concert','yalevis-after'].forEach(k=>{const v=document.getElementById('recap-video-'+k);if(v&&!v.querySelector('source').getAttribute('src'))document.getElementById('recap-section-'+k).hidden=true;});
+[['recap-video-lafouine','vid-overlay-lafouine'],['recap-video-yalevis-concert','vid-overlay-yalevis-concert'],['recap-video-yalevis-after','vid-overlay-yalevis-after'],['recap-video','vid-overlay'],['recap-video-bubble','vid-overlay-bubble'],['recap-video-glow','vid-overlay-glow'],['recap-video-hawaii','vid-overlay-hawaii'],['recap-video-runhappy','vid-overlay-runhappy'],['recap-video-npshouse','vid-overlay-npshouse']].forEach(([vid,ov])=>{
   const rv=document.getElementById(vid),vo=document.getElementById(ov);
   if(rv&&vo){
     vo.addEventListener('click',()=>{rv.play();vo.classList.add('hidden')});
