@@ -134,6 +134,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-hei
 .video-recap-sub{font-family:var(--serif);font-size:17px;color:var(--muted);font-style:italic;margin-bottom:50px}
 .video-wrap{max-width:800px;margin:0 auto;position:relative;border:1px solid var(--line);padding:6px;background:#fff}
 .video-wrap video{width:100%;display:block;background:#000;aspect-ratio:16/9;object-fit:cover}
+.vrow-lafouine{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:760px;margin:0 auto}.vrow-lafouine .video-wrap{max-width:none;margin:0}.vrow-lafouine .video-wrap video{aspect-ratio:9/16;object-fit:contain}@media(max-width:600px){.vrow-lafouine{grid-template-columns:1fr;max-width:380px}}
 .vid-overlay{position:absolute;inset:6px;background:rgba(10,26,58,.35);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .3s}.vid-overlay.hidden{opacity:0;pointer-events:none}
 .play-circle{width:80px;height:80px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;transition:all .3s}
 .vid-overlay:hover .play-circle{transform:scale(1.1);background:var(--gold-light)}
@@ -468,13 +469,25 @@ button.concert-btn{border:none;cursor:pointer}
     <div class="eyebrow">Recap Vidéo</div>
     <h2 class="video-recap-title">La Fouine <em>en vidéo</em></h2>
     <p class="video-recap-sub">Le showcase au Palace : la scène, la foule, les classiques.</p>
-    <div class="video-wrap">
-      <video id="recap-video-lafouine" playsinline preload="metadata" controls>
-        <source src="" type="video/mp4">
-      </video>
-      <div class="vid-overlay" id="vid-overlay-lafouine">
-        <div class="play-circle pulse">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="var(--navy)"><path d="M8 5v14l11-7z"/></svg>
+    <div class="vrow-lafouine">
+      <div class="video-wrap">
+        <video id="recap-video-lafouine" playsinline preload="metadata" controls poster="/videos/lafouine-recap-1.jpg">
+          <source src="/videos/lafouine-recap-1.mp4" type="video/mp4">
+        </video>
+        <div class="vid-overlay" id="vid-overlay-lafouine">
+          <div class="play-circle pulse">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="var(--navy)"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="video-wrap">
+        <video id="recap-video-lafouine2" playsinline preload="metadata" controls poster="/videos/lafouine-recap-2.jpg">
+          <source src="/videos/lafouine-recap-2.mp4" type="video/mp4">
+        </video>
+        <div class="vid-overlay" id="vid-overlay-lafouine2">
+          <div class="play-circle pulse">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="var(--navy)"><path d="M8 5v14l11-7z"/></svg>
+          </div>
         </div>
       </div>
     </div>
@@ -977,7 +990,7 @@ document.querySelectorAll('.mobile-menu-links a').forEach(a=>a.addEventListener(
 
 // Video overlay
 ['lafouine','yalevis-concert','yalevis-after'].forEach(k=>{const v=document.getElementById('recap-video-'+k);if(v&&!v.querySelector('source').getAttribute('src'))document.getElementById('recap-section-'+k).hidden=true;});
-[['recap-video-lafouine','vid-overlay-lafouine'],['recap-video-yalevis-concert','vid-overlay-yalevis-concert'],['recap-video-yalevis-after','vid-overlay-yalevis-after'],['recap-video','vid-overlay'],['recap-video-bubble','vid-overlay-bubble'],['recap-video-glow','vid-overlay-glow'],['recap-video-hawaii','vid-overlay-hawaii'],['recap-video-runhappy','vid-overlay-runhappy'],['recap-video-npshouse','vid-overlay-npshouse']].forEach(([vid,ov])=>{
+[['recap-video-lafouine','vid-overlay-lafouine'],['recap-video-lafouine2','vid-overlay-lafouine2'],['recap-video-yalevis-concert','vid-overlay-yalevis-concert'],['recap-video-yalevis-after','vid-overlay-yalevis-after'],['recap-video','vid-overlay'],['recap-video-bubble','vid-overlay-bubble'],['recap-video-glow','vid-overlay-glow'],['recap-video-hawaii','vid-overlay-hawaii'],['recap-video-runhappy','vid-overlay-runhappy'],['recap-video-npshouse','vid-overlay-npshouse']].forEach(([vid,ov])=>{
   const rv=document.getElementById(vid),vo=document.getElementById(ov);
   if(rv&&vo){
     vo.addEventListener('click',()=>{rv.play();vo.classList.add('hidden')});
