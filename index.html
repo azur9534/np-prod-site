@@ -1982,32 +1982,42 @@
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 </script>
 
-<!-- POP-UP LA RVFLEUZE (retiré automatiquement après le 31 janv. 2027) -->
+<!-- POP-UP ÉVÉNEMENTS (chaque événement disparaît automatiquement après sa date de fin) -->
 <style>
   #lf-popup{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(5,5,8,.82);opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s ease}
   #lf-popup.lf-open{opacity:1;visibility:visible}
-  #lf-popup .lf-card{position:relative;width:100%;max-width:420px;max-height:calc(100vh - 32px);overflow:auto;background:#0d0d10;border:1px solid #d4af37;box-shadow:0 20px 60px rgba(0,0,0,.6);transform:translateY(16px) scale(.98);transition:transform .35s ease;font-family:inherit}
-  #lf-popup.lf-open .lf-card{transform:none}
+  #lf-popup .lf-box{position:relative;width:100%;max-width:860px;max-height:calc(100vh - 32px);overflow:auto;transform:translateY(16px) scale(.98);transition:transform .35s ease}
+  #lf-popup.lf-open .lf-box{transform:none}
+  #lf-popup .lf-grid{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:16px}
+  #lf-popup .lf-card{background:#0d0d10;border:1px solid #d4af37;box-shadow:0 20px 60px rgba(0,0,0,.6);display:flex;flex-direction:column;font-family:inherit}
   #lf-popup .lf-img{display:block;width:100%;aspect-ratio:1092/1440;object-fit:cover;background:#1a1a1f}
-  #lf-popup .lf-body{padding:16px 18px 20px;text-align:center;color:#f2efe8}
+  #lf-popup .lf-body{padding:14px 16px 18px;text-align:center;color:#f2efe8;margin-top:auto}
   #lf-popup .lf-kicker{margin:0 0 4px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#d4af37}
-  #lf-popup .lf-title{margin:0 0 4px;font-size:22px;font-weight:800;letter-spacing:.03em}
-  #lf-popup .lf-meta{margin:0 0 14px;font-size:14px;color:#c9c3b6}
-  #lf-popup .lf-cta{display:block;width:100%;padding:14px 18px;background:#d4af37;color:#0b0b0d;font-weight:800;font-size:15px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:0}
+  #lf-popup .lf-title{margin:0 0 4px;font-size:20px;font-weight:800;letter-spacing:.03em}
+  #lf-popup .lf-meta{margin:0 0 12px;font-size:14px;color:#c9c3b6}
+  #lf-popup .lf-cta{display:block;width:100%;padding:13px 16px;background:#d4af37;color:#0b0b0d;font-weight:800;font-size:14px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:0}
   #lf-popup .lf-cta:hover,#lf-popup .lf-cta:focus-visible{background:#f0d48a;outline:none}
-  #lf-popup .lf-close{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(212,175,55,.6);background:rgba(0,0,0,.65);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+  #lf-popup .lf-close{position:sticky;top:0;float:right;z-index:2;margin:0 0 -40px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(212,175,55,.6);background:rgba(0,0,0,.75);color:#fff;font-size:22px;line-height:1;cursor:pointer}
   #lf-popup .lf-close:focus-visible{outline:2px solid #d4af37}
-  @media (prefers-reduced-motion:reduce){#lf-popup,#lf-popup .lf-card{transition:none}}
+  @media (max-width:640px){#lf-popup .lf-grid{grid-template-columns:1fr;max-width:380px;margin:0 auto}}
+  @media (prefers-reduced-motion:reduce){#lf-popup,#lf-popup .lf-box{transition:none}}
 </style>
 <script>
 (function () {
-  var FLYER_URL = "/images/la-rvfleuze.jpg";
-  var BILLETTERIE_URL = "/larvfleuze";
-  var END_DATE = new Date("2027-01-31T03:00:00-05:00");
-  var KEY = "rv_popup_seen";
-
-  if (new Date() > END_DATE) return;
-  if (location.pathname.indexOf("larvfleuze") !== -1) return;
+  var EVENTS = [
+    { name:"Didi B à Ottawa", flyer:"/images/didi-b.jpg", url:"/didib", path:"didib",
+      end:"2027-01-03T03:00:00-05:00", kicker:"Lagos to Babi · Release Party",
+      title:"DIDI B À OTTAWA", meta:"Samedi 2 janv. · 22h · The Palace" },
+    { name:"La Rvfleuze Showcase", flyer:"/images/la-rvfleuze.jpg", url:"/larvfleuze", path:"larvfleuze",
+      end:"2027-01-31T03:00:00-05:00", kicker:"Showcase exclusif · Une seule date",
+      title:"LA RVFLEUZE À OTTAWA", meta:"Samedi 30 janv. · 22h – 2h · The Palace" }
+  ];
+  var KEY = "events_popup_seen";
+  var now = new Date();
+  var list = EVENTS.filter(function (e) {
+    return now < new Date(e.end) && location.pathname.indexOf(e.path) === -1;
+  });
+  if (!list.length) return;
   try { if (sessionStorage.getItem(KEY)) return; } catch (e) {}
 
   function build() {
@@ -2015,18 +2025,20 @@
     wrap.id = "lf-popup";
     wrap.setAttribute("role", "dialog");
     wrap.setAttribute("aria-modal", "true");
-    wrap.setAttribute("aria-label", "La Rvfleuze Showcase");
-    wrap.innerHTML =
-      '<div class="lf-card">' +
-        '<button class="lf-close" type="button" aria-label="Fermer">&times;</button>' +
-        '<a href="' + BILLETTERIE_URL + '"><img class="lf-img" src="' + FLYER_URL + '" alt="La Rvfleuze Showcase, samedi 30 janvier au Palace Ottawa"></a>' +
+    wrap.setAttribute("aria-label", "Événements à venir");
+    var cards = list.map(function (e) {
+      return '<div class="lf-card">' +
+        '<a href="' + e.url + '"><img class="lf-img" src="' + e.flyer + '" alt="' + e.name + ' · ' + e.meta + '"></a>' +
         '<div class="lf-body">' +
-          '<p class="lf-kicker">Showcase exclusif · Une seule date</p>' +
-          '<p class="lf-title">LA RVFLEUZE À OTTAWA</p>' +
-          '<p class="lf-meta">Samedi 30 janv. · 22h – 2h · The Palace</p>' +
-          '<a class="lf-cta" href="' + BILLETTERIE_URL + '">Je prends mes billets</a>' +
-        '</div>' +
-      '</div>';
+          '<p class="lf-kicker">' + e.kicker + '</p>' +
+          '<p class="lf-title">' + e.title + '</p>' +
+          '<p class="lf-meta">' + e.meta + '</p>' +
+          '<a class="lf-cta" href="' + e.url + '">Je prends mes billets</a>' +
+        '</div></div>';
+    }).join("");
+    wrap.innerHTML = '<div class="lf-box" style="max-width:' + (list.length > 1 ? 860 : 420) + 'px">' +
+      '<button class="lf-close" type="button" aria-label="Fermer">&times;</button>' +
+      '<div class="lf-grid" style="--n:' + list.length + '">' + cards + '</div></div>';
     document.body.appendChild(wrap);
 
     function close() {
