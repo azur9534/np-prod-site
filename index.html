@@ -2010,7 +2010,10 @@
       title:"DIDI B À OTTAWA", meta:"Samedi 2 janv. · 22h · The Palace" },
     { name:"La Rvfleuze Showcase", flyer:"/images/la-rvfleuze.jpg", url:"/larvfleuze", path:"larvfleuze",
       end:"2027-01-31T03:00:00-05:00", kicker:"Showcase exclusif · Une seule date",
-      title:"LA RVFLEUZE À OTTAWA", meta:"Samedi 30 janv. · 22h – 2h · The Palace" }
+      title:"LA RVFLEUZE À OTTAWA", meta:"Samedi 30 janv. · 22h – 2h · The Palace" },
+    { name:"TRK Showcase", flyer:"/images/trk.jpg", url:"/trk", path:"trk",
+      end:"2027-05-02T03:00:00-04:00", kicker:"Invité spécial · Ameka Zrai",
+      title:"TRK À OTTAWA", meta:"Samedi 1er mai · 22h – 2h · The Palace" }
   ];
   var KEY = "events_popup_seen";
   var now = new Date();
@@ -2036,7 +2039,7 @@
           '<a class="lf-cta" href="' + e.url + '">Je prends mes billets</a>' +
         '</div></div>';
     }).join("");
-    wrap.innerHTML = '<div class="lf-box" style="max-width:' + (list.length > 1 ? 860 : 420) + 'px">' +
+    wrap.innerHTML = '<div class="lf-box" style="max-width:' + (list.length > 2 ? 1180 : list.length > 1 ? 860 : 420) + 'px">' +
       '<button class="lf-close" type="button" aria-label="Fermer">&times;</button>' +
       '<div class="lf-grid" style="--n:' + list.length + '">' + cards + '</div></div>';
     document.body.appendChild(wrap);
